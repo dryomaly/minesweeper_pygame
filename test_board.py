@@ -61,6 +61,18 @@ class TestBoard(unittest.TestCase):
         self.assertEqual(self.board_2x3.cells[0][2].mines_around, 0)
         self.assertEqual(self.board_2x3.cells[1][2].mines_around, 0)
 
+    def test_is_game_won(self):
+        mined_cell_1 = self.board_2x3.cells[0][0]
+        mined_cell_2 = self.board_2x3.cells[1][0]
+        self.assertFalse(self.board_2x3.is_game_won())
+        for line in self.board_2x3.cells:
+            for cell in line:
+                if cell != mined_cell_1 and cell != mined_cell_2:
+                    cell.is_mined = False
+                    cell.cell_state = "opened"
+                else:
+                    cell.is_mined = True
+        self.assertTrue(self.board_2x3.is_game_won())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
