@@ -53,7 +53,7 @@ button_play = Button((WIDTH - 250) // 2, 300, 250, 80,
                      "ИГРАТЬ",
                      COLOR_BLACK_FONT,
                      COLOR_PLAY_BUTTON,
-                     pg.font.SysFont("Comic Sans MS", 28)
+                     pg.font.SysFont("Comic Sans MS", 34)
                     )
 button_statistics = Button((WIDTH - 200) // 2, 410, 200, 65, 
                      "статистика",
@@ -243,6 +243,7 @@ while True:
             button_restart_game.draw(screen)
 
         pg.draw.rect(screen, COLOR_TIMER_PLATE, timer_plate, border_radius=8)
+        
         timer_str = f"Время: {format_time(timer)}"
         timer_text = timer_font.render(timer_str, True, COLOR_BLACK_FONT)
         timer_text_rect = timer_text.get_rect(midleft=(timer_plate.left + 15, timer_plate.centery))
