@@ -100,3 +100,9 @@ python3 main.py
 |test_board.py|Тесты для логики классов Cell() и Board()|
 |Images/|Различные картинки проекта .png формата|
 |Sounds/|Различные звуковые эффекты .wav формата|
+
+<div align="center"> 
+
+**WIP**
+
+</div>
