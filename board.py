@@ -14,24 +14,24 @@ class Cell:
         self.rect = pg.Rect(x, y, cell_size, cell_size) # ХИТБОКС 
         self.is_mined = False
         self.is_clicked = False
-        self.cell_state = 'closed'
+        self.cell_state = "closed"
         self.mines_around = 0
         self.flag_image = flag_image
         self.row = row
         self.col = col
         self.radius = radius
-        self.font = pg.font.SysFont('Arial Black', cell_size // 2)
+        self.font = pg.font.SysFont("Arial Black", cell_size // 2)
 
     
     def open_cell(self):
-        if self.cell_state == 'closed':
-            self.cell_state = 'opened'
+        if self.cell_state == "closed":
+            self.cell_state = "opened"
 
     def toggle_flag(self):
-        if self.cell_state == 'closed':
-            self.cell_state = 'flagged'
-        elif self.cell_state == 'flagged':
-            self.cell_state = 'closed'
+        if self.cell_state == "closed":
+            self.cell_state = "flagged"
+        elif self.cell_state == "flagged":
+            self.cell_state = "closed"
     
     def draw(self, screen):
         rowcol_sum = self.row + self.col
@@ -64,14 +64,14 @@ class Cell:
         visible_rect = self.rect.inflate(-2, -2) # видимая часть ХИТБОКСА
         pg.draw.rect(screen, cell_color, visible_rect, border_radius=self.radius)
         
-        if self.cell_state == 'opened' \
+        if self.cell_state == "opened" \
                 and self.mines_around > 0 \
                 and self.is_mined == False:
             text = self.font.render(str(self.mines_around), True, COLOR_CELL_NUMS[self.mines_around])
             text_rect = text.get_rect(center=self.rect.center)
             screen.blit(text, text_rect)
 
-        if self.cell_state == 'flagged':
+        if self.cell_state == "flagged":
             flag_rect = self.flag_image.get_rect(center=visible_rect.center)
             screen.blit(self.flag_image, flag_rect)
 
