@@ -8,9 +8,9 @@ FPS = 60
 Y_STEP_FOR_STATS = 50
 
 # Игровые сложности (rows, cols, cell_size, mines)
-EASY = (8, 10, 60, 10)
-MEDIUM = (11, 16, 50, 35)
-HARD = (14, 27, 35, 75)
+BOARD_EASY = (8, 10, 60, 10)
+BOARD_MEDIUM = (11, 16, 50, 35)
+BOARD_HARD = (14, 27, 35, 75)
 
 # Цветастики
 COLOR_OPENED_CELL_EMPTY = pg.Color("#fff59e")
@@ -47,4 +47,3 @@ COLOR_DARKENING_BG = pg.Color("#000000")
 COLOR_GAME_BG = pg.Color("#00b0eb")
 COLOR_STATISTICS_BG = pg.Color("#3B3B3B")
 COLOR_STATISTICS_FRONT_PLATE = pg.Color("#747474")
-

@@ -14,19 +14,15 @@ def format_time(time):
     else:
         return f"{time / 1000:.3f}"
 
-
 pg.display.set_caption("Сапёрность")
 screen = pg.display.set_mode((WIDTH, HEIGHT))
 clock = pg.time.Clock()
 stats = load_stats()
 
-sound_cell_click = pg.mixer.Sound("Sounds/cellClick.wav")
-sound_main_button = pg.mixer.Sound("Sounds/select.wav")
-sound_back_button = pg.mixer.Sound("Sounds/deSelect.wav")
-sound_flag_placement = pg.mixer.Sound("Sounds/flagPlacement.wav")
-sound_boom = pg.mixer.Sound("Sounds/boom.wav")
+screen_state = "menu" # "menu", "statistics", "game"
+game_screen_state = "ongoing" # "ongoing", "lost", "won"
 
-cur_diff = EASY
+cur_diff = BOARD_EASY
 current_board = Board(cur_diff[0], cur_diff[1], cur_diff[2], cur_diff[3])
 
 overlay = pg.Surface((WIDTH, HEIGHT))
@@ -39,18 +35,19 @@ timer_plate.bottomleft = (20, HEIGHT - 20)
 statistics_plate = pg.Rect(0, 0, 550, 650)
 statistics_plate.center = (WIDTH // 2, HEIGHT // 2)
 
-# 'menu', 'statistics', 'game'
-screen_state = "menu"
-
-# 'ongoing', 'lost', 'won'
-game_screen_state = "ongoing"
-
+# Таймер
 timer = 0
 is_timer_going = False
 
 timer_font = pg.font.SysFont("Comic Sans MS", 28)
 statistics_font = pg.font.SysFont("Comic Sans MS", 24)
 
+# Звуки
+sound_cell_click = pg.mixer.Sound("Sounds/cellClick.wav")
+sound_main_button = pg.mixer.Sound("Sounds/select.wav")
+sound_back_button = pg.mixer.Sound("Sounds/deSelect.wav")
+sound_flag_placement = pg.mixer.Sound("Sounds/flagPlacement.wav")
+sound_boom = pg.mixer.Sound("Sounds/boom.wav")
 
 button_play = Button((WIDTH - 250) // 2, 300, 250, 80, 
                      "ИГРАТЬ",
@@ -133,12 +130,12 @@ while True:
                     screen_state = "statistics"
                 
                 elif button_switch_difficulty_EASY.is_clicked(ev.pos):
-                    if cur_diff == EASY:
-                        cur_diff = MEDIUM
-                    elif cur_diff == MEDIUM:
-                        cur_diff = HARD
+                    if cur_diff == BOARD_EASY:
+                        cur_diff = BOARD_MEDIUM
+                    elif cur_diff == BOARD_MEDIUM:
+                        cur_diff = BOARD_HARD
                     else:
-                        cur_diff = EASY
+                        cur_diff = BOARD_EASY
                     sound_main_button.play()
                     new_game()
 
@@ -179,11 +176,11 @@ while True:
                             else:
                                 stats["wins"] += 1
 
-                                if cur_diff == EASY:
+                                if cur_diff == BOARD_EASY:
                                     diff_name = "EASY"
-                                elif cur_diff == MEDIUM:
+                                elif cur_diff == BOARD_MEDIUM:
                                     diff_name = "MEDIUM"
-                                elif cur_diff == HARD:
+                                elif cur_diff == BOARD_HARD:
                                     diff_name = "HARD"
 
                                 best = stats["best_time"][diff_name]
@@ -201,7 +198,7 @@ while True:
                     screen_state = "menu"
 
         elif ev.type == pg.MOUSEBUTTONDOWN and ev.button == 3:
-            if screen_state == 'game' and game_screen_state == "ongoing":
+            if screen_state == "game" and game_screen_state == "ongoing":
                 cell = current_board.clicked_cell(ev.pos)
                 if cell:
                     if cell.cell_state != "opened":
@@ -220,11 +217,11 @@ while True:
         button_play.draw(screen)
         button_statistics.draw(screen)
         button_exit.draw(screen)
-        if cur_diff == EASY:
+        if cur_diff == BOARD_EASY:
             button_switch_difficulty_EASY.draw(screen)
-        elif cur_diff == MEDIUM:
+        elif cur_diff == BOARD_MEDIUM:
             button_switch_difficulty_MEDIUM.draw(screen)
-        elif cur_diff == HARD:
+        elif cur_diff == BOARD_HARD:
             button_switch_difficulty_HARD.draw(screen)
 
     elif screen_state == "game":
@@ -283,5 +280,4 @@ while True:
         button_back_menu.draw(screen)
 
 
-    # 3. ПОКАЗАТЬ КАДР
     pg.display.flip()
