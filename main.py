@@ -112,24 +112,24 @@ while True:
         timer += dt
 
     # 1. СОБЫТИЯ
-    for ev in pg.event.get():
-        if ev.type == pg.QUIT:
+    for event in pg.event.get():
+        if event.type == pg.QUIT:
             pg.quit()
             exit()
         
-        elif ev.type == pg.MOUSEBUTTONDOWN and ev.button == 1: # 1-левая, 2-колесико, 3-правая
+        elif event.type == pg.MOUSEBUTTONDOWN and event.button == 1: # 1-левая, 2-колесико, 3-правая
             if screen_state == "menu":
-                if button_exit.is_clicked(ev.pos):
+                if button_exit.is_clicked(event.pos):
                     pg.quit()
                     exit()
-                elif button_play.is_clicked(ev.pos):
+                elif button_play.is_clicked(event.pos):
                     sound_main_button.play()
                     screen_state = "game"
-                elif button_statistics.is_clicked(ev.pos):
+                elif button_statistics.is_clicked(event.pos):
                     sound_main_button.play()
                     screen_state = "statistics"
                 
-                elif button_switch_difficulty_EASY.is_clicked(ev.pos):
+                elif button_switch_difficulty_EASY.is_clicked(event.pos):
                     if cur_diff == BOARD_EASY:
                         cur_diff = BOARD_MEDIUM
                     elif cur_diff == BOARD_MEDIUM:
@@ -140,12 +140,12 @@ while True:
                     new_game()
 
             elif screen_state == "game":                
-                if button_back_menu.is_clicked(ev.pos):
+                if button_back_menu.is_clicked(event.pos):
                     sound_back_button.play()
                     screen_state = "menu"
 
                 elif game_screen_state == "ongoing":
-                    cell_clicked = current_board.clicked_cell(ev.pos)
+                    cell_clicked = current_board.clicked_cell(event.pos)
                     
                     if cell_clicked:
                         is_timer_going = True
@@ -188,18 +188,18 @@ while True:
                                     stats["best_time"][diff_name] = timer
                             save_stats(stats)
          
-                elif button_restart_game.is_clicked(ev.pos):
+                elif button_restart_game.is_clicked(event.pos):
                     sound_main_button.play()
                     new_game()
 
             elif screen_state == "statistics":
-                if button_back_menu.is_clicked(ev.pos):
+                if button_back_menu.is_clicked(event.pos):
                     sound_back_button.play()
                     screen_state = "menu"
 
-        elif ev.type == pg.MOUSEBUTTONDOWN and ev.button == 3:
+        elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
             if screen_state == "game" and game_screen_state == "ongoing":
-                cell = current_board.clicked_cell(ev.pos)
+                cell = current_board.clicked_cell(event.pos)
                 if cell:
                     if cell.cell_state != "opened":
                         sound_flag_placement.play()
