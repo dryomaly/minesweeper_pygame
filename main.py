@@ -149,7 +149,9 @@ while True:
                     
                     if cell_clicked:
                         is_timer_going = True
-                        was_closed = cell_clicked.cell_state == "closed"
+                        was_closed = True
+                        if cell_clicked.cell_state != "closed":
+                            was_closed = False
                         current_board.open_empty_cells(cell_clicked)
 
                         if cell_clicked.is_mined == True and cell_clicked.cell_state == "opened":
