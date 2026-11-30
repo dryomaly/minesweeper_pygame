@@ -123,10 +123,10 @@ while True:
                     pg.quit()
                     exit()
                 elif button_play.is_clicked(event.pos):
-                    sound_main_button.play()
+                    sound_main_button.play().set_volume(0.6)
                     screen_state = "game"
                 elif button_statistics.is_clicked(event.pos):
-                    sound_main_button.play()
+                    sound_main_button.play().set_volume(0.6)
                     screen_state = "statistics"
                 
                 elif button_switch_difficulty_EASY.is_clicked(event.pos):
@@ -136,12 +136,12 @@ while True:
                         cur_diff = BOARD_HARD
                     else:
                         cur_diff = BOARD_EASY
-                    sound_main_button.play()
+                    sound_main_button.play().set_volume(0.6)
                     new_game()
 
             elif screen_state == "game":                
                 if button_back_menu.is_clicked(event.pos):
-                    sound_back_button.play()
+                    sound_back_button.play().set_volume(0.6)
                     screen_state = "menu"
 
                 elif game_screen_state == "ongoing":
@@ -155,13 +155,13 @@ while True:
                         current_board.open_empty_cells(cell_clicked)
 
                         if cell_clicked.is_mined == True and cell_clicked.cell_state == "opened":
-                            sound_boom.play()
+                            sound_boom.play().set_volume(0.4)
                             cell_clicked.is_clicked = True
                             game_screen_state = "lost"
                             current_board.mark_all_mines_on_lost()
 
                         elif was_closed:
-                            sound_cell_click.play()
+                            sound_cell_click.play().set_volume(0.5)
 
                         count_opened_safe_cells = current_board.count_opened_safe_cells()
 
@@ -191,12 +191,12 @@ while True:
                             save_stats(stats)
          
                 elif button_restart_game.is_clicked(event.pos):
-                    sound_main_button.play()
+                    sound_main_button.play().set_volume(0.6)
                     new_game()
 
             elif screen_state == "statistics":
                 if button_back_menu.is_clicked(event.pos):
-                    sound_back_button.play()
+                    sound_back_button.play().set_volume(0.6)
                     screen_state = "menu"
 
         elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
@@ -204,7 +204,7 @@ while True:
                 cell = current_board.clicked_cell(event.pos)
                 if cell:
                     if cell.cell_state != "opened":
-                        sound_flag_placement.play()
+                        sound_flag_placement.play().set_volume(0.5)
                     is_timer_going = True
                     cell.toggle_flag()
 
