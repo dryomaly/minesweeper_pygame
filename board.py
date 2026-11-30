@@ -84,8 +84,8 @@ class Board:
         self.mines = mines
 
         # отступы по ширине и высоте
-        self.x = (WIDTH - cols * cell_size) // 2 # Ширина экрана - Ширина поля
-        self.y = (HEIGHT - rows * cell_size) // 2 # Высота экрана - Высота поля
+        self.x = (WIDTH - cols * cell_size) // 2 
+        self.y = (HEIGHT - rows * cell_size) // 2 
 
         self.flag_image = pg.image.load("Images/FLAG.png").convert_alpha()
         self.flag_image = pg.transform.scale(self.flag_image, (cell_size - 8, cell_size - 8))
