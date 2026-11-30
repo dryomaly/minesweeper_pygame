@@ -11,7 +11,7 @@ class Cell:
                  col,
                  radius=3,
                  ):
-        self.rect = pg.Rect(x, y, cell_size, cell_size) # ХИТБОКС 
+        self.cell_rect = pg.Rect(x, y, cell_size, cell_size) # ХИТБОКС 
         self.is_mined = False
         self.is_clicked = False
         self.cell_state = "closed"
@@ -47,7 +47,7 @@ class Cell:
                 cell_color = COLOR_OPENED_CELL_NUMBER
         elif self.cell_state == "closed" or self.cell_state == "flagged":
             mouse_pos = pg.mouse.get_pos()
-            is_cursor_above_cell = self.rect.collidepoint(mouse_pos)
+            is_cursor_above_cell = self.cell_rect.collidepoint(mouse_pos)
             if rowcol_sum % 2 != 0:
                 if is_cursor_above_cell:
                     cell_color = COLOR_CLOSED_CELL_LIGHT_CURSOR
@@ -61,14 +61,12 @@ class Cell:
         else:
             return None
 
-        visible_rect = self.rect.inflate(-2, -2) # видимая часть ХИТБОКСА
+        visible_rect = self.cell_rect.inflate(-2, -2) # видимая часть ХИТБОКСА
         pg.draw.rect(screen, cell_color, visible_rect, border_radius=self.radius)
         
-        if self.cell_state == "opened" \
-                and self.mines_around > 0 \
-                and self.is_mined == False:
+        if self.cell_state == "opened" and self.mines_around > 0 and self.is_mined == False:
             text = self.font.render(str(self.mines_around), True, COLOR_CELL_NUMS[self.mines_around])
-            text_rect = text.get_rect(center=self.rect.center)
+            text_rect = text.get_rect(center=self.cell_rect.center)
             screen.blit(text, text_rect)
 
         if self.cell_state == "flagged":
