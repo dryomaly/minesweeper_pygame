@@ -35,16 +35,19 @@ class Cell:
     
     def draw(self, screen):
         rowcol_sum = self.row + self.col
+        
         if self.cell_state == "opened" and self.is_mined == True:
             if self.is_clicked == True:
                 cell_color = COLOR_MINE_CELL_TOUCHED
             else:
                 cell_color = COLOR_MINE_CELL
+
         elif self.cell_state == "opened":
             if self.mines_around == 0:
                 cell_color = COLOR_OPENED_CELL_EMPTY
             else:
                 cell_color = COLOR_OPENED_CELL_NUMBER
+
         elif self.cell_state == "closed" or self.cell_state == "flagged":
             mouse_pos = pg.mouse.get_pos()
             is_cursor_above_cell = self.cell_rect.collidepoint(mouse_pos)
