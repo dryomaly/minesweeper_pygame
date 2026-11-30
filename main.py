@@ -111,12 +111,13 @@ while True:
     if is_timer_going and screen_state == "game" and game_screen_state == "ongoing":
         timer += dt
 
+
     for event in pg.event.get():
         if event.type == pg.QUIT:
             pg.quit()
             exit()
         
-        elif event.type == pg.MOUSEBUTTONDOWN and event.button == 1: # 1-левая, 2-колесико, 3-правая
+        elif event.type == pg.MOUSEBUTTONDOWN and event.button == 1:
             if screen_state == "menu":
                 if button_exit.is_clicked(event.pos):
                     pg.quit()
