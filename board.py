@@ -82,7 +82,7 @@ class Board:
         self.cell_size = cell_size
         self.mines = mines
 
-        # отступы по ширине и высоте
+        # отступы
         self.x = (WIDTH - cols * cell_size) // 2 
         self.y = (HEIGHT - rows * cell_size) // 2 
 
@@ -138,7 +138,6 @@ class Board:
             return self.cells[row][col]
         return None
 
-    # Рекурсивное открытие пустых клеток
     def open_empty_cells(self, cell):
         if cell.cell_state != "closed":
             return None
