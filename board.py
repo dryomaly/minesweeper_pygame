@@ -35,7 +35,7 @@ class Cell:
     
     def draw(self, screen):
         rowcol_sum = self.row + self.col
-        
+
         if self.cell_state == "opened" and self.is_mined == True:
             if self.is_clicked == True:
                 cell_color = COLOR_MINE_CELL_TOUCHED
@@ -61,8 +61,6 @@ class Cell:
                     cell_color = COLOR_CLOSED_CELL_DARK_CURSOR
                 else:
                     cell_color = COLOR_CLOSED_CELL_DARK
-        else:
-            return None
 
         visible_rect = self.cell_rect.inflate(-2, -2) # видимая часть ХИТБОКСА
         pg.draw.rect(screen, cell_color, visible_rect, border_radius=self.radius)
