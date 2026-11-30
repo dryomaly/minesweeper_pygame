@@ -111,7 +111,6 @@ while True:
     if is_timer_going and screen_state == "game" and game_screen_state == "ongoing":
         timer += dt
 
-    # 1. СОБЫТИЯ
     for event in pg.event.get():
         if event.type == pg.QUIT:
             pg.quit()
@@ -210,12 +209,10 @@ while True:
 
 
     if screen_state == "menu":
-        # ФОН
         screen.blit(bg_image_1, (0, 0))
         screen.blit(overlay, (0, 0))
         screen.blit(game_name_image, game_name_rect)
 
-        # КНОПКИ
         button_play.draw(screen)
         button_statistics.draw(screen)
         button_exit.draw(screen)
