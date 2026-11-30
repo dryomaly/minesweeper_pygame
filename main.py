@@ -175,7 +175,7 @@ while True:
 
                             if game_screen_state == "lost":
                                 stats["losses"] += 1
-                            else:
+                            elif game_screen_state == "won":
                                 stats["wins"] += 1
 
                                 if cur_diff == BOARD_EASY:
