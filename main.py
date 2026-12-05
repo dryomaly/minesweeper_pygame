@@ -4,6 +4,7 @@ from const import *
 from ui import *
 from board import *
 from stats import load_stats, save_stats
+from model.timer import Timer
 
 pg.init()
 
@@ -36,8 +37,7 @@ statistics_plate = pg.Rect(0, 0, 550, 650)
 statistics_plate.center = (WIDTH // 2, HEIGHT // 2)
 
 # Таймер
-timer = 0
-is_timer_going = False
+game_timer = Timer()
 
 timer_font = pg.font.SysFont("Comic Sans MS", 28)
 statistics_font = pg.font.SysFont("Comic Sans MS", 24)
@@ -99,17 +99,16 @@ mission_passed_rect= mission_passed_image.get_rect(center=(WIDTH // 2, HEIGHT //
 
 
 def new_game():
-    global current_board, game_screen_state, timer, is_timer_going
+    global current_board, game_screen_state
     current_board = Board(cur_diff[0], cur_diff[1], cur_diff[2], cur_diff[3])
     game_screen_state = "ongoing"
-    timer = 0
-    is_timer_going = False
+    game_timer.reset()
 
 
 while True:
     dt = clock.tick(FPS)
-    if is_timer_going and screen_state == "game" and game_screen_state == "ongoing":
-        timer += dt
+    if screen_state == "game" and game_screen_state == "ongoing":
+        game_timer.update(dt)
 
 
     for event in pg.event.get():
@@ -148,7 +147,7 @@ while True:
                     cell_clicked = current_board.clicked_cell(event.pos)
                     
                     if cell_clicked:
-                        is_timer_going = True
+                        game_timer.start()
                         was_closed = True
                         if cell_clicked.cell_state != "closed":
                             was_closed = False
@@ -159,6 +158,7 @@ while True:
                             cell_clicked.is_clicked = True
                             game_screen_state = "lost"
                             current_board.mark_all_mines_on_lost()
+                            game_timer.stop()
 
                         elif was_closed:
                             sound_cell_click.play().set_volume(0.5)
@@ -168,6 +168,7 @@ while True:
                         if current_board.is_game_won():
                             game_screen_state = "won"
                             current_board.mark_all_mines_on_won()
+                            game_timer.stop()
                         
                         if game_screen_state != "ongoing":
                             stats["all_games"] += 1
@@ -186,8 +187,8 @@ while True:
                                     diff_name = "HARD"
 
                                 best = stats["best_time"][diff_name]
-                                if best == None or timer < best:
-                                    stats["best_time"][diff_name] = timer
+                                if best == None or game_timer.timer < best:
+                                    stats["best_time"][diff_name] = game_timer.timer
                             save_stats(stats)
          
                 elif button_restart_game.is_clicked(event.pos):
@@ -205,7 +206,7 @@ while True:
                 if cell:
                     if cell.cell_state != "opened":
                         sound_flag_placement.play().set_volume(0.5)
-                    is_timer_going = True
+                    game_timer.start()
                     cell.toggle_flag()
 
 
@@ -244,7 +245,7 @@ while True:
 
         pg.draw.rect(screen, COLOR_TIMER_PLATE, timer_plate, border_radius=8)
         
-        timer_str = f"Время: {format_time(timer)}"
+        timer_str = f"Время: {format_time(game_timer.timer)}"
         timer_text = timer_font.render(timer_str, True, COLOR_BLACK_FONT)
         timer_text_rect = timer_text.get_rect(midleft=(timer_plate.left + 15, timer_plate.centery))
         screen.blit(timer_text, timer_text_rect)
