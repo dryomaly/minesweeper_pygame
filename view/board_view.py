@@ -1,0 +1,77 @@
+import pygame as pg
+from const import *
+
+
+class BoardDraw:
+    def __init__(self, board, cell_size):
+        self.board = board
+        self.cell_size = cell_size
+        self.x = (WIDTH - self.board.cols * cell_size) // 2
+        self.y = (HEIGHT - self.board.rows * cell_size) // 2
+
+        self.flag_image = pg.image.load("Images/FLAG.png").convert_alpha()
+        self.flag_image = pg.transform.scale(self.flag_image, (cell_size - STEP_FOR_FLAG_IMAGE, cell_size - STEP_FOR_FLAG_IMAGE))
+        
+        self.font = pg.font.SysFont("Arial Black", cell_size // 2)
+
+    def get_cell_rect(self, cell):
+        cell_x = self.x + cell.col * self.cell_size
+        cell_y = self.y + cell.row * self.cell_size
+        cell_rect_inv = pg.Rect(cell_x, cell_y, self.cell_size, self.cell_size)
+        return cell_rect_inv
+
+    def clicked_cell(self, pos):
+        x, y = pos
+        col = (x - self.x) // self.cell_size
+        row = (y - self.y) // self.cell_size
+
+        if 0 <= row < self.board.rows and 0 <= col < self.board.cols:
+            return self.board.cells[row][col]
+        return None
+
+    def draw_cell(self, screen, cell):
+        rowcol_sum = cell.row + cell.col
+        cell_rect = self.get_cell_rect(cell)
+        
+        if cell.cell_state == "opened" and cell.is_mined == True:
+            if cell.is_clicked == True:
+                cell_color = COLOR_MINE_CELL_TOUCHED
+            else:
+                cell_color = COLOR_MINE_CELL
+
+        elif cell.cell_state == "opened":
+            if cell.mines_around == 0:
+                cell_color = COLOR_OPENED_CELL_EMPTY
+            else:
+                cell_color = COLOR_OPENED_CELL_NUMBER
+
+        elif cell.cell_state == "closed" or cell.cell_state == "flagged":
+            mouse_pos = pg.mouse.get_pos()
+            is_cursor_above_cell = cell_rect.collidepoint(mouse_pos)
+            if rowcol_sum % 2 != 0:
+                if is_cursor_above_cell:
+                    cell_color = COLOR_CLOSED_CELL_LIGHT_CURSOR
+                else:
+                    cell_color = COLOR_CLOSED_CELL_LIGHT
+            else:
+                if is_cursor_above_cell:
+                    cell_color = COLOR_CLOSED_CELL_DARK_CURSOR
+                else:
+                    cell_color = COLOR_CLOSED_CELL_DARK
+
+        cell_rect_vis = cell_rect.inflate(-2, -2)
+        pg.draw.rect(screen, cell_color, cell_rect_vis, border_radius=CELL_RADIUS)
+        
+        if cell.cell_state == "opened" and cell.mines_around > 0 and cell.is_mined == False:
+            text = self.font.render(str(cell.mines_around), True, COLOR_CELL_NUMS[cell.mines_around])
+            text_rect = text.get_rect(center=cell_rect.center)
+            screen.blit(text, text_rect)
+
+        if cell.cell_state == "flagged":
+            flag_rect = self.flag_image.get_rect(center=cell_rect_vis.center)
+            screen.blit(self.flag_image, flag_rect)
+
+    def draw(self, screen):
+        for line in self.board.cells:
+            for cell in line:
+                self.draw_cell(screen, cell)
