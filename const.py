@@ -6,6 +6,8 @@ HEIGHT = 720
 FPS = 60
 
 Y_STEP_FOR_STATS = 50
+STEP_FOR_FLAG_IMAGE = 8
+CELL_RADIUS = 3
 
 # Игровые сложности (rows, cols, cell_size, mines)
 BOARD_EASY = (8, 10, 60, 10)
