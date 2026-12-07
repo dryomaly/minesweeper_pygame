@@ -1,12 +1,10 @@
 import unittest
-import pygame as pg
-from board import *
+from model.board import Board, Cell
 
-pg.init()
 
 class TestCell(unittest.TestCase):
     def setUp(self):
-        self.test_cell = Cell(67, 67, 52, None, 1, 1)
+        self.test_cell = Cell(67, 67)
 
     def test_open_closed_cell(self):
         self.test_cell.open_cell()
@@ -34,9 +32,8 @@ class TestCell(unittest.TestCase):
 
 class TestBoard(unittest.TestCase):
     def setUp(self):
-        self.screen = pg.display.set_mode((600, 600))
-        self.board_10x10 = Board(10, 10, 40, 30)
-        self.board_2x3 = Board(2, 3, 10, 2)
+        self.board_10x10 = Board(10, 10, 30)
+        self.board_2x3 = Board(2, 3, 2)
 
     def test_amount_of_mines(self):
         count = 0
