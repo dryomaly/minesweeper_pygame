@@ -3,8 +3,8 @@ import getpass
 from const import *
 from ui import *
 from board import *
-from stats import load_stats, save_stats
 from model.timer import Timer
+from model.stats import Stats
 
 pg.init()
 
@@ -18,7 +18,7 @@ def format_time(time):
 pg.display.set_caption("Сапёрность")
 screen = pg.display.set_mode((WIDTH, HEIGHT))
 clock = pg.time.Clock()
-stats = load_stats()
+game_stats = Stats()
 
 screen_state = "menu" # "menu", "statistics", "game"
 game_screen_state = "ongoing" # "ongoing", "lost", "won"
@@ -171,25 +171,7 @@ while True:
                             game_timer.stop()
                         
                         if game_screen_state != "ongoing":
-                            stats["all_games"] += 1
-                            stats["opened_cells"] += count_opened_safe_cells
-
-                            if game_screen_state == "lost":
-                                stats["losses"] += 1
-                            elif game_screen_state == "won":
-                                stats["wins"] += 1
-
-                                if cur_diff == BOARD_EASY:
-                                    diff_name = "EASY"
-                                elif cur_diff == BOARD_MEDIUM:
-                                    diff_name = "MEDIUM"
-                                elif cur_diff == BOARD_HARD:
-                                    diff_name = "HARD"
-
-                                best = stats["best_time"][diff_name]
-                                if best == None or game_timer.timer < best:
-                                    stats["best_time"][diff_name] = game_timer.timer
-                            save_stats(stats)
+                            game_stats.update_stats(game_screen_state, count_opened_safe_cells, cur_diff, game_timer.timer)
          
                 elif button_restart_game.is_clicked(event.pos):
                     sound_main_button.play().set_volume(0.6)
@@ -255,15 +237,15 @@ while True:
 
         y_of_text = statistics_plate.top + Y_STEP_FOR_STATS
         stats_list = [
-            f"Сыграно игр: {stats['all_games']}",
-            f"Побед: {stats['wins']}",
-            f"Поражений: {stats['losses']}",
-            f"Открыто клеток: {stats['opened_cells']}",
+            f"Сыграно игр: {game_stats.stats['all_games']}",
+            f"Побед: {game_stats.stats['wins']}",
+            f"Поражений: {game_stats.stats['losses']}",
+            f"Открыто клеток: {game_stats.stats['opened_cells']}",
             "----------------------------------------------------",
             "Лучшее время:",
-            f" - Легкая: {format_time(stats['best_time']['EASY'])} с.",
-            f" - Средняя: {format_time(stats['best_time']['MEDIUM'])} с.",
-            f" - Сложная: {format_time(stats['best_time']['HARD'])} с."
+            f" - Легкая: {format_time(game_stats.stats['best_time']['EASY'])} с.",
+            f" - Средняя: {format_time(game_stats.stats['best_time']['MEDIUM'])} с.",
+            f" - Сложная: {format_time(game_stats.stats['best_time']['HARD'])} с."
         ]
 
         pg.draw.rect(screen, COLOR_STATISTICS_FRONT_PLATE, statistics_plate, border_radius=8)
