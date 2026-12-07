@@ -2,7 +2,8 @@ import pygame as pg
 import getpass
 from const import *
 from ui import *
-from board import *
+from view.board_view import BoardDraw
+from model.board import Board
 from model.timer import Timer
 from model.stats import Stats
 
@@ -24,7 +25,8 @@ screen_state = "menu" # "menu", "statistics", "game"
 game_screen_state = "ongoing" # "ongoing", "lost", "won"
 
 cur_diff = BOARD_EASY
-current_board = Board(cur_diff[0], cur_diff[1], cur_diff[2], cur_diff[3])
+current_board = Board(cur_diff[0], cur_diff[1], cur_diff[3])
+current_board_view = BoardDraw(current_board, cur_diff[2])
 
 overlay = pg.Surface((WIDTH, HEIGHT))
 overlay.fill(COLOR_DARKENING_BG)
@@ -99,8 +101,9 @@ mission_passed_rect= mission_passed_image.get_rect(center=(WIDTH // 2, HEIGHT //
 
 
 def new_game():
-    global current_board, game_screen_state
-    current_board = Board(cur_diff[0], cur_diff[1], cur_diff[2], cur_diff[3])
+    global current_board, current_board_view, game_screen_state
+    current_board = Board(cur_diff[0], cur_diff[1], cur_diff[3])
+    current_board_view = BoardDraw(current_board, cur_diff[2])
     game_screen_state = "ongoing"
     game_timer.reset()
 
@@ -144,7 +147,7 @@ while True:
                     screen_state = "menu"
 
                 elif game_screen_state == "ongoing":
-                    cell_clicked = current_board.clicked_cell(event.pos)
+                    cell_clicked = current_board_view.clicked_cell(event.pos)
                     
                     if cell_clicked:
                         game_timer.start()
@@ -184,7 +187,7 @@ while True:
 
         elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
             if screen_state == "game" and game_screen_state == "ongoing":
-                cell = current_board.clicked_cell(event.pos)
+                cell = current_board_view.clicked_cell(event.pos)
                 if cell:
                     if cell.cell_state != "opened":
                         sound_flag_placement.play().set_volume(0.5)
@@ -209,7 +212,7 @@ while True:
 
     elif screen_state == "game":
         screen.fill(COLOR_GAME_BG)
-        current_board.draw(screen)
+        current_board_view.draw(screen)
 
         button_back_menu.draw(screen)
 
