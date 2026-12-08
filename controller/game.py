@@ -136,6 +136,69 @@ class Game:
             pg.display.flip()
         pg.quit()
 
+    def click_menu(self, pos):
+        if self.button_exit.click(pos):
+            self.is_running = False
+        elif self.button_play.click(pos):
+            self.screen_state = "game"
+        elif self.button_statistics.click(pos):
+            self.screen_state = "statistics"
+        elif self.button_switch_difficulty_EASY.click(pos):
+            if self.cur_diff == BOARD_EASY:
+                self.cur_diff = BOARD_MEDIUM
+            elif self.cur_diff == BOARD_MEDIUM:
+                self.cur_diff = BOARD_HARD
+            else:
+                self.cur_diff = BOARD_EASY
+            self.new_game()
+
+    def click_game(self, pos):
+        if self.button_back_menu.click(pos):
+            self.screen_state = "menu"
+        elif self.game_screen_state == "ongoing":
+            cell_clicked = self.current_board_view.clicked_cell(pos)
+            if cell_clicked:
+                self.game_timer.start()
+                was_closed = True
+
+                if cell_clicked.cell_state != "closed":
+                    was_closed = False
+                self.current_board.open_empty_cells(cell_clicked)
+
+                if cell_clicked.is_mined == True and cell_clicked.cell_state == "opened":
+                    self.sound_boom.play()
+                    cell_clicked.is_clicked = True
+                    self.game_screen_state = "lost"
+                    self.current_board.mark_all_mines_on_lost()
+                    self.game_timer.stop()
+
+                elif was_closed:
+                    self.sound_cell_click.play()
+
+                count_opened_safe_cells = self.current_board.count_opened_safe_cells()
+
+                if self.current_board.is_game_won():
+                    self.game_screen_state = "won"
+                    self.current_board.mark_all_mines_on_won()
+                    self.game_timer.stop()
+                
+                if self.game_screen_state != "ongoing":
+                    self.game_stats.update_stats(self.game_screen_state, count_opened_safe_cells, self.cur_diff, self.game_timer.timer)
+        elif self.button_restart_game.click(pos):
+            self.new_game()
+
+    def click_stats(self, pos):
+        if self.button_back_menu.click(pos):
+            self.screen_state = "menu"
+
+    def right_click(self, pos):
+        cell = self.current_board_view.clicked_cell(pos)
+        if cell:
+            if cell.cell_state != "opened":
+                self.sound_flag_placement.play()
+            self.game_timer.start()
+            cell.toggle_flag()
+
     def handle_events(self):
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -143,70 +206,14 @@ class Game:
 
             if event.type == pg.MOUSEBUTTONDOWN and event.button == 1:
                 if self.screen_state == "menu":
-                    if self.button_exit.click(event.pos):
-                        self.is_running = False
-                    elif self.button_play.click(event.pos):
-                        self.screen_state = "game"
-                    elif self.button_statistics.click(event.pos):
-                        self.screen_state = "statistics"
-                    elif self.button_switch_difficulty_EASY.click(event.pos):
-                        if self.cur_diff == BOARD_EASY:
-                            self.cur_diff = BOARD_MEDIUM
-                        elif self.cur_diff == BOARD_MEDIUM:
-                            self.cur_diff = BOARD_HARD
-                        else:
-                            self.cur_diff = BOARD_EASY
-                        self.new_game()
-
+                    self.click_menu(event.pos)
                 elif self.screen_state == "game":
-                    if self.button_back_menu.click(event.pos):
-                        self.screen_state = "menu"
-                    elif self.game_screen_state == "ongoing":
-                        cell_clicked = self.current_board_view.clicked_cell(event.pos)
-                        if cell_clicked:
-                            self.game_timer.start()
-                            was_closed = True
-
-                            if cell_clicked.cell_state != "closed":
-                                was_closed = False
-                            self.current_board.open_empty_cells(cell_clicked)
-
-                            if cell_clicked.is_mined == True and cell_clicked.cell_state == "opened":
-                                self.sound_boom.play()
-                                cell_clicked.is_clicked = True
-                                self.game_screen_state = "lost"
-                                self.current_board.mark_all_mines_on_lost()
-                                self.game_timer.stop()
-
-                            elif was_closed:
-                                self.sound_cell_click.play()
-    
-                            count_opened_safe_cells = self.current_board.count_opened_safe_cells()
-
-                            if self.current_board.is_game_won():
-                                self.game_screen_state = "won"
-                                self.current_board.mark_all_mines_on_won()
-                                self.game_timer.stop()
-                            
-                            if self.game_screen_state != "ongoing":
-                                self.game_stats.update_stats(self.game_screen_state, count_opened_safe_cells, self.cur_diff, self.game_timer.timer)
-                    
-                    elif self.button_restart_game.click(event.pos):
-                        self.new_game()
-                    
+                    self.click_game(event.pos)
                 elif self.screen_state == "statistics":
-                    if self.button_back_menu.click(event.pos):
-                        self.screen_state = "menu"
-
+                    self.click_stats(event.pos)
             elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
                 if self.screen_state == "game" and self.game_screen_state == "ongoing":
-                    cell = self.current_board_view.clicked_cell(event.pos)
-                    if cell:
-                        if cell.cell_state != "opened":
-                            self.sound_flag_placement.play()
-                        self.game_timer.start()
-                        cell.toggle_flag()
-
+                    self.right_click(event.pos)
 
     def draw(self):
         if self.screen_state == "menu":
