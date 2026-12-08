@@ -7,7 +7,8 @@ class Button:
                 text_color,
                 color, 
                 font,
-                radius=8
+                radius=8,
+                sound=None
               ):
         self.rect = pg.Rect(x, y, w, h)
         self.text_color = text_color
@@ -16,6 +17,7 @@ class Button:
         self.text = font.render(text, True, text_color)
         self.text_rect = self.text.get_rect(center=self.rect.center)
         self.radius = radius
+        self.sound = sound
 
     def draw(self, screen):
         pg.draw.rect(screen, self.color, self.rect, border_radius=self.radius)
@@ -23,3 +25,11 @@ class Button:
 
     def is_clicked(self, pos):
         return self.rect.collidepoint(pos)
+
+    def click(self, pos):
+        if self.is_clicked(pos):
+            if self.sound != None:
+                self.sound.play()
+            return True
+        else:
+            return False
