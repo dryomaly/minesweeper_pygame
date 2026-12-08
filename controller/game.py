@@ -215,75 +215,83 @@ class Game:
                 if self.screen_state == "game" and self.game_screen_state == "ongoing":
                     self.right_click(event.pos)
 
+    def draw_menu(self):
+        self.screen.blit(self.bg_image_1, (0, 0))
+        self.screen.blit(self.overlay, (0, 0))
+        self.screen.blit(self.game_name_image, self.game_name_rect)
+
+        self.button_play.draw(self.screen)
+        self.button_statistics.draw(self.screen)
+        self.button_exit.draw(self.screen)
+        if self.cur_diff == BOARD_EASY:
+            self.button_switch_difficulty_EASY.draw(self.screen)
+        elif self.cur_diff == BOARD_MEDIUM:
+            self.button_switch_difficulty_MEDIUM.draw(self.screen)
+        elif self.cur_diff == BOARD_HARD:
+            self.button_switch_difficulty_HARD.draw(self.screen)
+
+    def draw_game(self):
+        self.screen.fill(COLOR_GAME_BG)
+        self.current_board_view.draw(self.screen)
+
+        self.button_back_menu.draw(self.screen)
+
+        if self.game_screen_state == "lost":
+            self.screen.blit(self.overlay, (0, 0))
+            self.screen.blit(self.wasted_image, (0, 0))
+            self.button_back_menu.draw(self.screen)
+            self.button_restart_game.draw(self.screen)
+
+        elif self.game_screen_state == "won":
+            self.screen.blit(self.overlay, (0, 0))
+            self.screen.blit(self.mission_passed_image, self.mission_passed_rect)
+            self.button_back_menu.draw(self.screen)
+            self.button_restart_game.draw(self.screen)
+
+        pg.draw.rect(self.screen, COLOR_TIMER_PLATE, self.timer_plate, border_radius=8)
+        
+        timer_str = f"Время: {format_time(self.game_timer.timer)}"
+        timer_text = self.timer_font.render(timer_str, True, COLOR_BLACK_FONT)
+        timer_text_rect = timer_text.get_rect(midleft=(self.timer_plate.left + 15, self.timer_plate.centery))
+        self.screen.blit(timer_text, timer_text_rect)
+
+    def draw_stats(self):
+        self.screen.fill(COLOR_STATISTICS_BG)
+        
+        y_of_text = self.statistics_plate.top + Y_STEP_FOR_STATS
+        stats_list = [
+            f"Сыграно игр: {self.game_stats.stats['all_games']}",
+            f"Побед: {self.game_stats.stats['wins']}",
+            f"Поражений: {self.game_stats.stats['losses']}",
+            f"Открыто клеток: {self.game_stats.stats['opened_cells']}",
+            "----------------------------------------------------",
+            "Лучшее время:",
+            f" - Легкая: {format_time(self.game_stats.stats['best_time']['EASY'])} с.",
+            f" - Средняя: {format_time(self.game_stats.stats['best_time']['MEDIUM'])} с.",
+            f" - Сложная: {format_time(self.game_stats.stats['best_time']['HARD'])} с."
+        ]
+
+        pg.draw.rect(self.screen, COLOR_STATISTICS_FRONT_PLATE, self.statistics_plate, border_radius=8)
+
+        player_name_str = getpass.getuser()
+        player_name_text = self.statistics_font.render(player_name_str, True, COLOR_LIGHTYELLOW_FONT)
+        player_name_text_rect = player_name_text.get_rect(center=(self.statistics_plate.centerx, self.statistics_plate.top + 25))
+        self.screen.blit(player_name_text, player_name_text_rect)
+
+        for line in stats_list: 
+            stats_text = self.statistics_font.render(line, True, COLOR_WHITE_FONT)
+            stats_text_rect = stats_text.get_rect(topleft=(self.statistics_plate.left + 15, y_of_text))
+            y_of_text += Y_STEP_FOR_STATS
+            self.screen.blit(stats_text, stats_text_rect)
+
+        self.button_back_menu.draw(self.screen)
+
     def draw(self):
         if self.screen_state == "menu":
-        
-            self.screen.blit(self.bg_image_1, (0, 0))
-            self.screen.blit(self.overlay, (0, 0))
-            self.screen.blit(self.game_name_image, self.game_name_rect)
-    
-            self.button_play.draw(self.screen)
-            self.button_statistics.draw(self.screen)
-            self.button_exit.draw(self.screen)
-            if self.cur_diff == BOARD_EASY:
-                self.button_switch_difficulty_EASY.draw(self.screen)
-            elif self.cur_diff == BOARD_MEDIUM:
-                self.button_switch_difficulty_MEDIUM.draw(self.screen)
-            elif self.cur_diff == BOARD_HARD:
-                self.button_switch_difficulty_HARD.draw(self.screen)
+            self.draw_menu()
 
         elif self.screen_state == "game":
-            self.screen.fill(COLOR_GAME_BG)
-            self.current_board_view.draw(self.screen)
-    
-            self.button_back_menu.draw(self.screen)
-    
-            if self.game_screen_state == "lost":
-                self.screen.blit(self.overlay, (0, 0))
-                self.screen.blit(self.wasted_image, (0, 0))
-                self.button_back_menu.draw(self.screen)
-                self.button_restart_game.draw(self.screen)
-    
-            elif self.game_screen_state == "won":
-                self.screen.blit(self.overlay, (0, 0))
-                self.screen.blit(self.mission_passed_image, self.mission_passed_rect)
-                self.button_back_menu.draw(self.screen)
-                self.button_restart_game.draw(self.screen)
-    
-            pg.draw.rect(self.screen, COLOR_TIMER_PLATE, self.timer_plate, border_radius=8)
-            
-            timer_str = f"Время: {format_time(self.game_timer.timer)}"
-            timer_text = self.timer_font.render(timer_str, True, COLOR_BLACK_FONT)
-            timer_text_rect = timer_text.get_rect(midleft=(self.timer_plate.left + 15, self.timer_plate.centery))
-            self.screen.blit(timer_text, timer_text_rect)
+            self.draw_game()
 
         elif self.screen_state == "statistics":
-            self.screen.fill(COLOR_STATISTICS_BG)
-            
-            y_of_text = self.statistics_plate.top + Y_STEP_FOR_STATS
-            stats_list = [
-                f"Сыграно игр: {self.game_stats.stats['all_games']}",
-                f"Побед: {self.game_stats.stats['wins']}",
-                f"Поражений: {self.game_stats.stats['losses']}",
-                f"Открыто клеток: {self.game_stats.stats['opened_cells']}",
-                "----------------------------------------------------",
-                "Лучшее время:",
-                f" - Легкая: {format_time(self.game_stats.stats['best_time']['EASY'])} с.",
-                f" - Средняя: {format_time(self.game_stats.stats['best_time']['MEDIUM'])} с.",
-                f" - Сложная: {format_time(self.game_stats.stats['best_time']['HARD'])} с."
-            ]
-    
-            pg.draw.rect(self.screen, COLOR_STATISTICS_FRONT_PLATE, self.statistics_plate, border_radius=8)
-    
-            player_name_str = getpass.getuser()
-            player_name_text = self.statistics_font.render(player_name_str, True, COLOR_LIGHTYELLOW_FONT)
-            player_name_text_rect = player_name_text.get_rect(center=(self.statistics_plate.centerx, self.statistics_plate.top + 25))
-            self.screen.blit(player_name_text, player_name_text_rect)
-    
-            for line in stats_list: 
-                stats_text = self.statistics_font.render(line, True, COLOR_WHITE_FONT)
-                stats_text_rect = stats_text.get_rect(topleft=(self.statistics_plate.left + 15, y_of_text))
-                y_of_text += Y_STEP_FOR_STATS
-                self.screen.blit(stats_text, stats_text_rect)
-    
-            self.button_back_menu.draw(self.screen)
+            self.draw_stats()
