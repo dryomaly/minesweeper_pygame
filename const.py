@@ -8,6 +8,10 @@ FPS = 60
 Y_STEP_FOR_STATS = 50
 STEP_FOR_FLAG_IMAGE = 8
 CELL_RADIUS = 3
+BUTTON_SOUND_VOLUME = 0.6
+CELL_SOUND_VOLUME = 0.5
+BOOM_SOUND_VOLUME = 0.4
+
 
 # Игровые сложности (rows, cols, cell_size, mines)
 BOARD_EASY = (8, 10, 60, 10)
