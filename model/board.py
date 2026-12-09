@@ -107,4 +107,21 @@ class Board:
         safe_cells = (self.rows * self.cols) - self.mines
         opened_cells = self.count_opened_safe_cells()
         return safe_cells == opened_cells
-      
+
+    def open_cell(self, cell):
+        if self.status != "ongoing" or cell.cell_state != "closed":
+            return None
+        else:
+            self.open_empty_cells(cell)
+
+            if cell.is_mined == True:
+                cell.is_clicked = True
+                self.status = "lost"
+                self.mark_all_mines_on_lost()
+
+            elif self.is_game_won():
+                self.status = "won"
+                self.mark_all_mines_on_won()
+                
+
+        
