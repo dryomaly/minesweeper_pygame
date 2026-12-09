@@ -7,11 +7,11 @@ class Cell:
         self.col = col
         self.is_mined = False
         self.is_clicked = False
-        self.cell_state = "closed"
+        self.cell_state = "closed" # "opened", "closed", "flagged"
         self.mines_around = 0
 
 
-    def open_cell(self):
+    def open(self):
         if self.cell_state == "closed":
             self.cell_state = "opened"
 
@@ -27,6 +27,8 @@ class Board:
         self.rows = rows
         self.cols = cols
         self.mines = mines
+        self.status = "ongoing" # "won", "lost", "ongoing"
+
 
         self.cells = []
 
@@ -69,7 +71,7 @@ class Board:
     def open_empty_cells(self, cell):
         if cell.cell_state != "closed":
             return None
-        cell.open_cell()
+        cell.open()
 
         if cell.mines_around > 0 or cell.is_mined == True:
             return None
@@ -85,7 +87,7 @@ class Board:
         for line in self.cells:
             for cell in line:
                 if cell.is_mined == True:
-                    cell.open_cell()
+                    cell.open()
     
     def mark_all_mines_on_won(self):
         for line in self.cells:
@@ -105,3 +107,4 @@ class Board:
         safe_cells = (self.rows * self.cols) - self.mines
         opened_cells = self.count_opened_safe_cells()
         return safe_cells == opened_cells
+      
