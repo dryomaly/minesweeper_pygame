@@ -161,13 +161,11 @@ class Game:
 
                 if cell_clicked.cell_state != "closed":
                     was_closed = False
-                self.current_board.open_empty_cells(cell_clicked)
+                    
+                self.current_board.open_cell(cell_clicked)
 
-                if cell_clicked.is_mined == True and cell_clicked.cell_state == "opened":
+                if self.current_board.status == "lost":
                     self.sound_boom.play()
-                    cell_clicked.is_clicked = True
-                    self.current_board.status = "lost"
-                    self.current_board.mark_all_mines_on_lost()
                     self.game_timer.stop()
 
                 elif was_closed:
@@ -175,9 +173,7 @@ class Game:
 
                 count_opened_safe_cells = self.current_board.count_opened_safe_cells()
 
-                if self.current_board.is_game_won():
-                    self.current_board.status = "won"
-                    self.current_board.mark_all_mines_on_won()
+                if self.current_board.status == "won":
                     self.game_timer.stop()
                 
                 if self.current_board.status != "ongoing":
@@ -212,6 +208,8 @@ class Game:
             elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
                 if self.screen_state == "game" and self.current_board.status == "ongoing":
                     self.right_click(event.pos)
+
+
 
     def draw_menu(self):
         self.screen.blit(self.bg_image_1, (0, 0))
