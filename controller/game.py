@@ -28,7 +28,6 @@ class Game:
         self.is_running = True
 
         self.screen_state = "menu" # "menu", "statistics", "game"
-        self.game_screen_state = "ongoing" # "ongoing", "lost", "won"
 
         self.cur_diff = BOARD_EASY
         
@@ -120,11 +119,10 @@ class Game:
     def new_game(self):
         self.current_board = Board(self.cur_diff[0], self.cur_diff[1], self.cur_diff[3])
         self.current_board_view = BoardDraw(self.current_board, self.cur_diff[2])
-        self.game_screen_state = "ongoing"
         self.game_timer.reset()
 
     def update(self, dt):
-        if self.screen_state == "game" and self.game_screen_state == "ongoing":
+        if self.screen_state == "game" and self.current_board.status == "ongoing":
             self.game_timer.update(dt)
 
     def run(self):
@@ -155,7 +153,7 @@ class Game:
     def click_game(self, pos):
         if self.button_back_menu.click(pos):
             self.screen_state = "menu"
-        elif self.game_screen_state == "ongoing":
+        elif self.current_board.status == "ongoing":
             cell_clicked = self.current_board_view.clicked_cell(pos)
             if cell_clicked:
                 self.game_timer.start()
@@ -168,7 +166,7 @@ class Game:
                 if cell_clicked.is_mined == True and cell_clicked.cell_state == "opened":
                     self.sound_boom.play()
                     cell_clicked.is_clicked = True
-                    self.game_screen_state = "lost"
+                    self.current_board.status = "lost"
                     self.current_board.mark_all_mines_on_lost()
                     self.game_timer.stop()
 
@@ -178,12 +176,12 @@ class Game:
                 count_opened_safe_cells = self.current_board.count_opened_safe_cells()
 
                 if self.current_board.is_game_won():
-                    self.game_screen_state = "won"
+                    self.current_board.status = "won"
                     self.current_board.mark_all_mines_on_won()
                     self.game_timer.stop()
                 
-                if self.game_screen_state != "ongoing":
-                    self.game_stats.update_stats(self.game_screen_state, count_opened_safe_cells, self.cur_diff, self.game_timer.timer)
+                if self.current_board.status != "ongoing":
+                    self.game_stats.update_stats(self.current_board.status, count_opened_safe_cells, self.cur_diff, self.game_timer.timer)
         elif self.button_restart_game.click(pos):
             self.new_game()
 
@@ -212,7 +210,7 @@ class Game:
                 elif self.screen_state == "statistics":
                     self.click_stats(event.pos)
             elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
-                if self.screen_state == "game" and self.game_screen_state == "ongoing":
+                if self.screen_state == "game" and self.current_board.status == "ongoing":
                     self.right_click(event.pos)
 
     def draw_menu(self):
@@ -236,13 +234,13 @@ class Game:
 
         self.button_back_menu.draw(self.screen)
 
-        if self.game_screen_state == "lost":
+        if self.current_board.status == "lost":
             self.screen.blit(self.overlay, (0, 0))
             self.screen.blit(self.wasted_image, (0, 0))
             self.button_back_menu.draw(self.screen)
             self.button_restart_game.draw(self.screen)
 
-        elif self.game_screen_state == "won":
+        elif self.current_board.status == "won":
             self.screen.blit(self.overlay, (0, 0))
             self.screen.blit(self.mission_passed_image, self.mission_passed_rect)
             self.button_back_menu.draw(self.screen)
