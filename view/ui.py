@@ -28,8 +28,55 @@ class Button:
 
     def click(self, pos):
         if self.is_clicked(pos):
-            if self.sound != None:
+            if self.sound is not None:
                 self.sound.play()
             return True
         else:
             return False
+
+
+class Buttons:
+    def __init__(self):
+        self.sound_main_button = pg.mixer.Sound("Sounds/select.wav")
+        self.sound_main_button.set_volume(BUTTON_SOUND_VOLUME)
+        self.sound_back_button = pg.mixer.Sound("Sounds/deSelect.wav")
+        self.sound_back_button.set_volume(BUTTON_SOUND_VOLUME)
+        
+        self.play = Button((WIDTH - 250) // 2, 300, 250, 80, 
+                            "ИГРАТЬ",
+                            COLOR_BLACK_FONT,
+                            COLOR_PLAY_BUTTON,
+                            pg.font.SysFont("Comic Sans MS", 34),
+                            sound=self.sound_main_button
+                            )
+        self.statistics = Button((WIDTH - 200) // 2, 410, 200, 65, 
+                            "статистика",
+                            COLOR_BLACK_FONT,
+                            COLOR_STATISTICS_BUTTON,
+                            pg.font.SysFont("Comic Sans MS", 28),
+                            sound=self.sound_main_button
+                            )
+        self.exit = Button((WIDTH - 160) // 2, 600, 160, 40, 
+                            "ВЫХОД",
+                            COLOR_BLACK_FONT,
+                            COLOR_EXIT_BUTTON,
+                            pg.font.SysFont("Comic Sans MS", 18)
+                            )
+        self.back_menu = Button(20, 20, 120, 60,
+                            "< Меню",
+                            COLOR_BLACK_FONT,
+                            COLOR_BACK_BUTTON,
+                            pg.font.SysFont("Comic Sans MS", 28, True),
+                            sound=self.sound_back_button
+                            )
+        self.restart_game = Button((WIDTH - 200) // 2, 500, 200, 65,
+                            "НОВАЯ ИГРА",
+                            COLOR_BLACK_FONT,
+                            COLOR_RESTART_BUTTON_BG,
+                            pg.font.SysFont("Comic Sans MS", 28, True),
+                            sound=self.sound_main_button
+                            )
+        self.switch_difficulty_EASY = Button(785, 315, 300, 50, "Сложность: ЛЕГКАЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont("Comic Sans MS", 22, True), sound=self.sound_main_button)
+        self.switch_difficulty_MEDIUM = Button(785, 315, 300, 50, "Сложность: СРЕДНЯЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont("Comic Sans MS", 22, True), sound=self.sound_main_button)
+        self.switch_difficulty_HARD = Button(785, 315, 300, 50, "Сложность: СЛОЖНАЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont("Comic Sans MS", 22, True), sound=self.sound_main_button)
+        
