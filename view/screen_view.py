@@ -27,8 +27,8 @@ class ScreenDraw:
         self.statistics_plate = pg.Rect(0, 0, 550, 650)
         self.statistics_plate.center = (WIDTH // 2, HEIGHT // 2)
 
-        self.timer_font = pg.font.SysFont("Comic Sans MS", 28)
-        self.statistics_font = pg.font.SysFont("Comic Sans MS", 24)
+        self.timer_font = pg.font.SysFont(FONT_MAIN, 28)
+        self.statistics_font = pg.font.SysFont(FONT_MAIN, 24)
 
         self.bg_image_1 = pg.image.load("Images/MENU_BG.png")
 
