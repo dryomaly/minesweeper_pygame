@@ -55,7 +55,7 @@ class Board:
         for row in range(self.rows):
             for col in range(self.cols):
                 cell = self.cells[row][col]
-                if cell.is_mined == True:
+                if cell.is_mined:
                     continue
 
                 num_of_mines_around = 0
@@ -86,13 +86,13 @@ class Board:
     def mark_all_mines_on_lost(self):
         for line in self.cells:
             for cell in line:
-                if cell.is_mined == True:
+                if cell.is_mined:
                     cell.open()
     
     def mark_all_mines_on_won(self):
         for line in self.cells:
             for cell in line:
-                if cell.is_mined == True:
+                if cell.is_mined:
                     cell.cell_state = "flagged"
 
     def count_opened_safe_cells(self):
@@ -110,18 +110,17 @@ class Board:
 
     def open_cell(self, cell):
         if self.status != "ongoing" or cell.cell_state != "closed":
-            return None
-        else:
-            self.open_empty_cells(cell)
+            return
+        self.open_empty_cells(cell)
 
-            if cell.is_mined == True:
-                cell.is_clicked = True
-                self.status = "lost"
-                self.mark_all_mines_on_lost()
+        if cell.is_mined:
+            cell.is_clicked = True
+            self.status = "lost"
+            self.mark_all_mines_on_lost()
 
-            elif self.is_game_won():
-                self.status = "won"
-                self.mark_all_mines_on_won()
+        elif self.is_game_won():
+            self.status = "won"
+            self.mark_all_mines_on_won()
                 
 
         

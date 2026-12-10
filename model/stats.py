@@ -5,6 +5,7 @@ from const import BOARD_EASY, BOARD_MEDIUM, BOARD_HARD
 
 class Stats:
     def __init__(self):
+        self.stats = None
         self.stats_file_name = "stats.json"
         self.load()
 
@@ -41,11 +42,11 @@ class Stats:
                 diff_name = "EASY"
             elif difficulty == BOARD_MEDIUM:
                 diff_name = "MEDIUM"
-            elif difficulty == BOARD_HARD:
+            else:
                 diff_name = "HARD"
 
             best = self.stats["best_time"][diff_name]
-            if best == None or timer < best:
+            if best is None or timer < best:
                 self.stats["best_time"][diff_name] = timer
         self.save()
 
