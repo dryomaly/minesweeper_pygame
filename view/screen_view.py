@@ -1,5 +1,4 @@
 import pygame as pg
-
 import getpass
 from const import *
 
@@ -9,6 +8,7 @@ def format_time(time):
         return "_.___"
     else:
         return f"{time / 1000:.3f}"
+
 
 class ScreenDraw:
     def __init__(self, screen, game):
