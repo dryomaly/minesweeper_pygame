@@ -18,6 +18,9 @@ BOARD_EASY = (8, 10, 60, 10)
 BOARD_MEDIUM = (11, 16, 50, 35)
 BOARD_HARD = (14, 27, 35, 75)
 
+# Шрифты
+FONT_MAIN = "Comic Sans MS"
+
 # Цветастики
 COLOR_OPENED_CELL_EMPTY = pg.Color("#fff59e")
 COLOR_OPENED_CELL_NUMBER = pg.Color("#ebdd70")
