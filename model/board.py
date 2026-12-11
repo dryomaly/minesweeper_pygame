@@ -51,6 +51,20 @@ class Board:
         for cell in mined_cells:
             cell.is_mined = True
 
+    def find_cell_neighbors(self, cell):
+        neighbors = []
+        for nr in (-1, 0, 1):
+            for nc in (-1, 0, 1):
+
+                if nr == 0 and nc == 0:
+                    continue
+
+                nrow = cell.row + nr
+                ncol = cell.col + nc
+                if 0 <= nrow < self.rows and 0 <= ncol < self.cols:
+                    neighbors.append(self.cells[nrow][ncol])
+        return neighbors
+
     def count_mines_around(self):
         for row in range(self.rows):
             for col in range(self.cols):
@@ -59,13 +73,9 @@ class Board:
                     continue
 
                 num_of_mines_around = 0
-                for nr in (-1, 0, 1):
-                    for nc in (-1, 0, 1):
-                        nrow = row + nr
-                        ncol = col + nc
-                        if 0 <= nrow < self.rows and 0 <= ncol < self.cols:
-                            if self.cells[nrow][ncol].is_mined:
-                                num_of_mines_around += 1
+                for neighbor in self.find_cell_neighbors(cell):
+                    if neighbor.is_mined:
+                        num_of_mines_around += 1
                 cell.mines_around = num_of_mines_around
 
     def open_empty_cells(self, cell):
@@ -75,13 +85,9 @@ class Board:
 
         if cell.mines_around > 0 or cell.is_mined == True:
             return None
-
-        for nr in (-1, 0, 1):
-            for nc in (-1, 0, 1):
-                nrow = cell.row + nr
-                ncol = cell.col + nc
-                if 0 <= nrow < self.rows and 0 <= ncol < self.cols:
-                    self.open_empty_cells(self.cells[nrow][ncol])
+        for neighbor in self.find_cell_neighbors(cell):
+            self.open_empty_cells(neighbor)
+        return None
 
     def mark_all_mines_on_lost(self):
         for line in self.cells:
