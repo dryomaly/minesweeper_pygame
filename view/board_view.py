@@ -34,7 +34,7 @@ class BoardDraw:
         cell_rect = self.get_cell_rect(cell)
         
         if cell.cell_state == "opened" and cell.is_mined == True:
-            if cell.is_clicked == True:
+            if cell.is_clicked:
                 cell_color = COLOR_MINE_CELL_TOUCHED
             else:
                 cell_color = COLOR_MINE_CELL
@@ -45,7 +45,7 @@ class BoardDraw:
             else:
                 cell_color = COLOR_OPENED_CELL_NUMBER
 
-        elif cell.cell_state == "closed" or cell.cell_state == "flagged":
+        else:
             mouse_pos = pg.mouse.get_pos()
             is_cursor_above_cell = cell_rect.collidepoint(mouse_pos)
             if rowcol_sum % 2 != 0:
