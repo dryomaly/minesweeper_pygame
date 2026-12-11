@@ -1,8 +1,11 @@
 class AdviserBot:
-    def __init__(self, board):
+    def __init__(self, board, hints_amount):
         self.board = board
         self.known_mines = set()
         self.safe_cells = set()
+        self.shown_mines = set()
+        self.shown_safe_cells = set()
+        self.hints_left = hints_amount
 
     def find_mines(self):
         for line in self.board.cells:
@@ -40,6 +43,24 @@ class AdviserBot:
                         if neighbor.cell_state != "opened" and neighbor not in self.known_mines:
                             self.safe_cells.add(neighbor)
 
+    def get_hint(self):
+        if self.hints_left <= 0:
+            return False
 
+        self.find_safe_cells()
+
+        for cell in self.safe_cells:
+            if cell.cell_state == "closed" and cell not in self.shown_safe_cells:
+                self.shown_safe_cells.add(cell)
+                self.hints_left -= 1
+                return True
+
+        for cell in self.known_mines:
+            if cell not in self.shown_mines:
+                self.shown_mines.add(cell)
+                self.hints_left -= 1
+                return True
+
+        return False
 
 
