@@ -48,35 +48,41 @@ class Buttons:
                             COLOR_PLAY_BUTTON,
                             pg.font.SysFont(FONT_MAIN, 34),
                             sound=self.sound_main_button
-                            )
+                        )
         self.statistics = Button((WIDTH - 200) // 2, 410, 200, 65, 
                             "статистика",
                             COLOR_BLACK_FONT,
                             COLOR_STATISTICS_BUTTON,
                             pg.font.SysFont(FONT_MAIN, 28),
                             sound=self.sound_main_button
-                            )
+                        )
         self.exit = Button((WIDTH - 160) // 2, 600, 160, 40, 
                             "ВЫХОД",
                             COLOR_BLACK_FONT,
                             COLOR_EXIT_BUTTON,
                             pg.font.SysFont(FONT_MAIN, 18)
-                            )
+                        )
         self.back_menu = Button(20, 20, 120, 60,
                             "< Меню",
                             COLOR_BLACK_FONT,
                             COLOR_BACK_BUTTON,
                             pg.font.SysFont(FONT_MAIN, 28, True),
                             sound=self.sound_back_button
-                            )
+                        )
         self.restart_game = Button((WIDTH - 200) // 2, 500, 200, 65,
                             "НОВАЯ ИГРА",
                             COLOR_BLACK_FONT,
                             COLOR_RESTART_BUTTON_BG,
                             pg.font.SysFont(FONT_MAIN, 28, True),
                             sound=self.sound_main_button
-                            )
+                        )
         self.switch_difficulty_EASY = Button(785, 315, 300, 50, "Сложность: ЛЕГКАЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont(FONT_MAIN, 22, True), sound=self.sound_main_button)
         self.switch_difficulty_MEDIUM = Button(785, 315, 300, 50, "Сложность: СРЕДНЯЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont(FONT_MAIN, 22, True), sound=self.sound_main_button)
         self.switch_difficulty_HARD = Button(785, 315, 300, 50, "Сложность: СЛОЖНАЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont(FONT_MAIN, 22, True), sound=self.sound_main_button)
-        
+        self.hint = Button(300, 660, 200, 60,
+                            "Подсказка: ",
+                            COLOR_BLACK_FONT,
+                            COLOR_HINT_BUTTON,
+                            pg.font.SysFont(FONT_MAIN, 22, True),
+                            sound=self.sound_main_button
+                        )
