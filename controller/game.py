@@ -6,6 +6,7 @@ from view.screen_view import ScreenDraw
 from model.board import Board
 from model.timer import Timer
 from model.stats import Stats
+from model.adviser_bot import AdviserBot
 
 
 class Game:
@@ -19,12 +20,14 @@ class Game:
         self.game_timer = Timer()
         self.buttons = Buttons()
         self.screen_draw = ScreenDraw(self.screen, self)
+        self.current_board = None
+        self.current_board_view = None
+        self.adviser_bot = None
+
         self.is_running = True
 
         self.screen_state = "menu" # "menu", "statistics", "game"
 
-        self.current_board = None
-        self.current_board_view = None
         self.cur_diff = BOARD_EASY
 
         # ЗВУКИ
@@ -43,6 +46,7 @@ class Game:
     def new_game(self):
         self.current_board = Board(self.cur_diff[0], self.cur_diff[1], self.cur_diff[3])
         self.current_board_view = BoardDraw(self.current_board, self.cur_diff[2])
+        self.adviser_bot = AdviserBot(self.current_board, HINTS_AMOUNT)
         self.game_timer.reset()
 
     def update(self, dt):
@@ -77,6 +81,8 @@ class Game:
     def click_game(self, pos):
         if self.buttons.back_menu.click(pos):
             self.screen_state = "menu"
+        elif self.current_board.status == "ongoing" and self.buttons.hint.click(pos):
+            self.adviser_bot.get_hint()
         elif self.current_board.status == "ongoing":
             cell_clicked = self.current_board_view.clicked_cell(pos)
             if cell_clicked:
