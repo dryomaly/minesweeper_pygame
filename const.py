@@ -4,6 +4,7 @@ import pygame as pg
 WIDTH = 1280
 HEIGHT = 720
 FPS = 60
+HINTS_AMOUNT = 5
 
 Y_STEP_FOR_STATS = 50
 STEP_FOR_FLAG_IMAGE = 8
