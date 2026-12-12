@@ -71,6 +71,14 @@ class ScreenDraw:
         )
         self.screen.blit(hint_text, hint_text_rect)
 
+        if self.game.no_safe_move:
+            no_hint_str = "Нет доступных ходов"
+            no_hint_text = self.hint_font.render(no_hint_str, True, COLOR_BLACK_FONT)
+            no_hint_text_rect = no_hint_text.get_rect(
+                midleft=(self.buttons.hint.rect.right + 10, self.buttons.hint.rect.centery)
+            )
+            self.screen.blit(no_hint_text, no_hint_text_rect)
+
         if self.game.current_board.status == "lost":
             self.screen.blit(self.overlay, (0, 0))
             self.screen.blit(self.wasted_image, (0, 0))

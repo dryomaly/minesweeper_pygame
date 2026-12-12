@@ -25,6 +25,7 @@ class Game:
         self.adviser_bot = None
 
         self.is_running = True
+        self.no_safe_move = False
 
         self.screen_state = "menu" # "menu", "statistics", "game"
 
@@ -47,6 +48,7 @@ class Game:
         self.current_board = Board(self.cur_diff[0], self.cur_diff[1], self.cur_diff[3])
         self.adviser_bot = AdviserBot(self.current_board, HINTS_AMOUNT)
         self.current_board_view = BoardDraw(self.current_board, self.cur_diff[2], self.adviser_bot)
+        self.no_safe_move = False
         self.game_timer.reset()
 
     def update(self, dt):
@@ -81,12 +83,15 @@ class Game:
     def click_game(self, pos):
         if self.buttons.back_menu.click(pos):
             self.screen_state = "menu"
+
         elif self.current_board.status == "ongoing" and self.buttons.hint.click(pos):
-            self.adviser_bot.get_hint()
+            self.no_safe_move = not self.adviser_bot.get_hint()
+
         elif self.current_board.status == "ongoing":
             cell_clicked = self.current_board_view.clicked_cell(pos)
             if cell_clicked:
                 self.game_timer.start()
+                self.no_safe_move = False
                 was_closed = True
 
                 if cell_clicked.cell_state != "closed":
