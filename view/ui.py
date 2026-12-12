@@ -62,7 +62,7 @@ class Buttons:
                             COLOR_EXIT_BUTTON,
                             pg.font.SysFont(FONT_MAIN, 18)
                         )
-        self.back_menu = Button(20, 20, 120, 60,
+        self.back_menu = Button(20, 20, 140, 60,
                             "< Меню",
                             COLOR_BLACK_FONT,
                             COLOR_BACK_BUTTON,
@@ -79,8 +79,8 @@ class Buttons:
         self.switch_difficulty_EASY = Button(785, 315, 300, 50, "Сложность: ЛЕГКАЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont(FONT_MAIN, 22, True), sound=self.sound_main_button)
         self.switch_difficulty_MEDIUM = Button(785, 315, 300, 50, "Сложность: СРЕДНЯЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont(FONT_MAIN, 22, True), sound=self.sound_main_button)
         self.switch_difficulty_HARD = Button(785, 315, 300, 50, "Сложность: СЛОЖНАЯ", COLOR_BLACK_FONT, COLOR_OPENED_CELL_EMPTY, pg.font.SysFont(FONT_MAIN, 22, True), sound=self.sound_main_button)
-        self.hint = Button(300, 660, 200, 60,
-                            "Подсказка: ",
+        self.hint = Button(300, 640, 190, 60,
+                            "",
                             COLOR_BLACK_FONT,
                             COLOR_HINT_BUTTON,
                             pg.font.SysFont(FONT_MAIN, 22, True),
