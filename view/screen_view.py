@@ -29,6 +29,7 @@ class ScreenDraw:
 
         self.timer_font = pg.font.SysFont(FONT_MAIN, 28)
         self.statistics_font = pg.font.SysFont(FONT_MAIN, 24)
+        self.hint_font = pg.font.SysFont(FONT_MAIN, 24)
 
         self.bg_image_1 = pg.image.load("Images/MENU_BG.png")
 
@@ -61,6 +62,14 @@ class ScreenDraw:
         self.game.current_board_view.draw(self.screen)
 
         self.buttons.back_menu.draw(self.screen)
+
+        self.buttons.hint.draw(self.screen)
+        hint_str = f"Подсказка: {self.game.adviser_bot.hints_left}"
+        hint_text = self.hint_font.render(hint_str, True, COLOR_BLACK_FONT)
+        hint_text_rect = hint_text.get_rect(
+            center=(self.buttons.hint.rect.centerx, self.buttons.hint.rect.centery)
+        )
+        self.screen.blit(hint_text, hint_text_rect)
 
         if self.game.current_board.status == "lost":
             self.screen.blit(self.overlay, (0, 0))
