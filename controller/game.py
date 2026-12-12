@@ -45,8 +45,8 @@ class Game:
 
     def new_game(self):
         self.current_board = Board(self.cur_diff[0], self.cur_diff[1], self.cur_diff[3])
-        self.current_board_view = BoardDraw(self.current_board, self.cur_diff[2])
         self.adviser_bot = AdviserBot(self.current_board, HINTS_AMOUNT)
+        self.current_board_view = BoardDraw(self.current_board, self.cur_diff[2], self.adviser_bot)
         self.game_timer.reset()
 
     def update(self, dt):

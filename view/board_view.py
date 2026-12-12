@@ -3,8 +3,9 @@ from const import *
 
 
 class BoardDraw:
-    def __init__(self, board, cell_size):
+    def __init__(self, board, cell_size, adviser_bot):
         self.board = board
+        self.adviser_bot = adviser_bot
         self.cell_size = cell_size
         self.x = (WIDTH - self.board.cols * cell_size) // 2
         self.y = (HEIGHT - self.board.rows * cell_size) // 2
@@ -70,6 +71,11 @@ class BoardDraw:
         if cell.cell_state == "flagged":
             flag_rect = self.flag_image.get_rect(center=cell_rect_vis.center)
             screen.blit(self.flag_image, flag_rect)
+
+        if cell in self.adviser_bot.shown_mines:
+            pg.draw.rect(screen, COLOR_HINT_MINE, cell_rect_vis, 3, border_radius=CELL_RADIUS)
+        if cell in self.adviser_bot.shown_safe_cells and cell.cell_state != "opened":
+            pg.draw.rect(screen, COLOR_HINT_SAFE, cell_rect_vis, 3, border_radius=CELL_RADIUS)
 
     def draw(self, screen):
         for line in self.board.cells:
