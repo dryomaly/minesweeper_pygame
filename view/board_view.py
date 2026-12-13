@@ -34,7 +34,7 @@ class BoardDraw:
         rowcol_sum = cell.row + cell.col
         cell_rect = self.get_cell_rect(cell)
         
-        if cell.cell_state == "opened" and cell.is_mined == True:
+        if cell.cell_state == "opened" and cell.is_mined:
             if cell.is_clicked:
                 cell_color = COLOR_MINE_CELL_TOUCHED
             else:
@@ -63,7 +63,7 @@ class BoardDraw:
         cell_rect_vis = cell_rect.inflate(-2, -2)
         pg.draw.rect(screen, cell_color, cell_rect_vis, border_radius=CELL_RADIUS)
         
-        if cell.cell_state == "opened" and cell.mines_around > 0 and cell.is_mined == False:
+        if cell.cell_state == "opened" and cell.mines_around > 0 and not cell.is_mined:
             text = self.font.render(str(cell.mines_around), True, COLOR_CELL_NUMS[cell.mines_around])
             text_rect = text.get_rect(center=cell_rect.center)
             screen.blit(text, text_rect)

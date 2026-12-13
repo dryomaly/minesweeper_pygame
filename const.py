@@ -1,18 +1,15 @@
 import pygame as pg
 
-# Константины
 WIDTH = 1280
 HEIGHT = 720
 FPS = 60
 HINTS_AMOUNT = 5
-
 Y_STEP_FOR_STATS = 50
 STEP_FOR_FLAG_IMAGE = 8
 CELL_RADIUS = 3
 BUTTON_SOUND_VOLUME = 0.6
 CELL_SOUND_VOLUME = 0.5
 BOOM_SOUND_VOLUME = 0.4
-
 
 # Игровые сложности (rows, cols, cell_size, mines)
 BOARD_EASY = (8, 10, 60, 10)
@@ -22,7 +19,7 @@ BOARD_HARD = (14, 27, 35, 75)
 # Шрифты
 FONT_MAIN = "Comic Sans MS"
 
-# Цветастики
+# Цвета
 COLOR_OPENED_CELL_EMPTY = pg.Color("#fff59e")
 COLOR_OPENED_CELL_NUMBER = pg.Color("#ebdd70")
 COLOR_CLOSED_CELL_LIGHT = pg.Color("#2a912a")

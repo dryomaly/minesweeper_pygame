@@ -83,7 +83,7 @@ class Board:
             return None
         cell.open()
 
-        if cell.mines_around > 0 or cell.is_mined == True:
+        if cell.mines_around > 0 or cell.is_mined:
             return None
         for neighbor in self.find_cell_neighbors(cell):
             self.open_empty_cells(neighbor)
@@ -105,7 +105,7 @@ class Board:
         count = 0
         for line in self.cells:
             for cell in line:
-                if cell.is_mined == False and cell.cell_state == "opened":
+                if not cell.is_mined and cell.cell_state == "opened":
                     count += 1
         return count
 
