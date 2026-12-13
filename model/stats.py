@@ -1,6 +1,5 @@
 import json
 import os
-from const import BOARD_EASY, BOARD_MEDIUM, BOARD_HARD
 
 
 class Stats:
@@ -29,7 +28,7 @@ class Stats:
         else:
             self.reset()
 
-    def update_stats(self, game_result, count_opened, difficulty, timer):
+    def update_stats(self, game_result, count_opened, diff_name, timer):
         self.stats["all_games"] += 1
         self.stats["opened_cells"] += count_opened
 
@@ -37,14 +36,6 @@ class Stats:
             self.stats["losses"] += 1
         elif game_result == "won":
             self.stats["wins"] += 1
-
-            if difficulty == BOARD_EASY:
-                diff_name = "EASY"
-            elif difficulty == BOARD_MEDIUM:
-                diff_name = "MEDIUM"
-            else:
-                diff_name = "HARD"
-
             best = self.stats["best_time"][diff_name]
             if best is None or timer < best:
                 self.stats["best_time"][diff_name] = timer

@@ -112,7 +112,13 @@ class Game:
                     self.game_timer.stop()
                 
                 if self.current_board.status != "ongoing":
-                    self.game_stats.update_stats(self.current_board.status, count_opened_safe_cells, self.cur_diff, self.game_timer.timer)
+                    if self.cur_diff == BOARD_EASY:
+                        diff_name = "EASY"
+                    elif self.cur_diff == BOARD_MEDIUM:
+                        diff_name = "MEDIUM"
+                    else:
+                        diff_name = "HARD"
+                    self.game_stats.update_stats(self.current_board.status, count_opened_safe_cells, diff_name, self.game_timer.timer)
         elif self.buttons.restart_game.click(pos):
             self.new_game()
 
