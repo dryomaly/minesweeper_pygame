@@ -1,7 +1,7 @@
 import pygame as pg
 from const import *
 from model.states import BoardState, CellState
-from view.ui import Buttons
+from view.buttons import Buttons
 from view.board_view import BoardDraw
 from view.screen_view import ScreenDraw
 from model.board import Board
