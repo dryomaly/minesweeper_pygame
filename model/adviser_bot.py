@@ -1,3 +1,6 @@
+from model.states import CellState
+
+
 class AdviserBot:
     def __init__(self, board, hints_amount):
         self.board = board
@@ -11,14 +14,14 @@ class AdviserBot:
         for line in self.board.cells:
             for cell in line:
 
-                if cell.cell_state != "opened" or cell.mines_around == 0:
+                if cell.cell_state != CellState.OPENED or cell.mines_around == 0:
                     continue
 
                 cell_neighbors = self.board.find_cell_neighbors(cell)
 
                 closed_neighbors = []
                 for neighbor in cell_neighbors:
-                    if neighbor.cell_state != "opened":
+                    if neighbor.cell_state != CellState.OPENED:
                         closed_neighbors.append(neighbor)
 
                 if len(closed_neighbors) == cell.mines_around:
@@ -29,7 +32,7 @@ class AdviserBot:
         self.find_mines()
         for line in self.board.cells:
             for cell in line:
-                if cell.cell_state != "opened" or cell.mines_around == 0:
+                if cell.cell_state != CellState.OPENED or cell.mines_around == 0:
                     continue
 
                 cell_neighbors = self.board.find_cell_neighbors(cell)
@@ -40,7 +43,7 @@ class AdviserBot:
                         known_mines_around += 1
                 if known_mines_around == cell.mines_around:
                     for neighbor in cell_neighbors:
-                        if neighbor.cell_state != "opened" and neighbor not in self.known_mines:
+                        if neighbor.cell_state != CellState.OPENED and neighbor not in self.known_mines:
                             self.safe_cells.add(neighbor)
 
     def get_hint(self):
@@ -50,7 +53,7 @@ class AdviserBot:
         self.find_safe_cells()
 
         for cell in self.safe_cells:
-            if cell.cell_state == "closed" and cell not in self.shown_safe_cells:
+            if cell.cell_state == CellState.CLOSED and cell not in self.shown_safe_cells:
                 self.shown_safe_cells.add(cell)
                 self.hints_left -= 1
                 return True

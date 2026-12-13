@@ -2,6 +2,7 @@ import pygame as pg
 import getpass
 from const import *
 from controller.screen_state import ScreenState
+from model.states import BoardState
 
 
 def format_time(time):
@@ -80,13 +81,13 @@ class ScreenDraw:
             )
             self.screen.blit(no_hint_text, no_hint_text_rect)
 
-        if self.game.current_board.status == "lost":
+        if self.game.current_board.status == BoardState.LOST:
             self.screen.blit(self.overlay, (0, 0))
             self.screen.blit(self.wasted_image, (0, 0))
             self.buttons.back_menu.draw(self.screen)
             self.buttons.restart_game.draw(self.screen)
 
-        elif self.game.current_board.status == "won":
+        elif self.game.current_board.status == BoardState.WON:
             self.screen.blit(self.overlay, (0, 0))
             self.screen.blit(self.mission_passed_image, self.mission_passed_rect)
             self.buttons.back_menu.draw(self.screen)

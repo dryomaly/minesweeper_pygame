@@ -1,5 +1,6 @@
 import unittest
 from model.board import Board, Cell
+from model.states import CellState
 
 
 class TestCell(unittest.TestCase):
@@ -8,26 +9,26 @@ class TestCell(unittest.TestCase):
 
     def test_open_closed_cell(self):
         self.test_cell.open()
-        self.assertEqual(self.test_cell.cell_state, "opened")
+        self.assertEqual(self.test_cell.cell_state, CellState.OPENED)
 
     def test_open_opened_cell(self):
         self.test_cell.open()
         self.test_cell.open()
-        self.assertEqual(self.test_cell.cell_state, "opened")
+        self.assertEqual(self.test_cell.cell_state, CellState.OPENED)
 
     def test_open_flagged_cell(self):
         self.test_cell.toggle_flag()
         self.test_cell.open()
-        self.assertEqual(self.test_cell.cell_state, "flagged")
+        self.assertEqual(self.test_cell.cell_state, CellState.FLAGGED)
 
     def test_is_flag_set(self):
         self.test_cell.toggle_flag()
-        self.assertEqual(self.test_cell.cell_state, "flagged")
+        self.assertEqual(self.test_cell.cell_state, CellState.FLAGGED)
 
     def test_is_flag_removed(self):
         self.test_cell.toggle_flag()
         self.test_cell.toggle_flag()
-        self.assertEqual(self.test_cell.cell_state, "closed")
+        self.assertEqual(self.test_cell.cell_state, CellState.CLOSED)
 
 
 class TestBoard(unittest.TestCase):
@@ -66,7 +67,7 @@ class TestBoard(unittest.TestCase):
             for cell in line:
                 if cell != mined_cell_1 and cell != mined_cell_2:
                     cell.is_mined = False
-                    cell.cell_state = "opened"
+                    cell.cell_state = CellState.OPENED
                 else:
                     cell.is_mined = True
         self.assertTrue(self.board_2x3.is_game_won())

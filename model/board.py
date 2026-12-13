@@ -1,4 +1,5 @@
 import random
+from model.states import CellState, BoardState
 
 
 class Cell:
@@ -7,19 +8,19 @@ class Cell:
         self.col = col
         self.is_mined = False
         self.is_clicked = False
-        self.cell_state = "closed" # "opened", "closed", "flagged"
+        self.cell_state = CellState.CLOSED
         self.mines_around = 0
 
 
     def open(self):
-        if self.cell_state == "closed":
-            self.cell_state = "opened"
+        if self.cell_state == CellState.CLOSED:
+            self.cell_state = CellState.OPENED
 
     def toggle_flag(self):
-        if self.cell_state == "closed":
-            self.cell_state = "flagged"
-        elif self.cell_state == "flagged":
-            self.cell_state = "closed"
+        if self.cell_state == CellState.CLOSED:
+            self.cell_state = CellState.FLAGGED
+        elif self.cell_state == CellState.FLAGGED:
+            self.cell_state = CellState.CLOSED
 
 
 class Board:
@@ -27,7 +28,7 @@ class Board:
         self.rows = rows
         self.cols = cols
         self.mines = mines
-        self.status = "ongoing" # "won", "lost", "ongoing"
+        self.status = BoardState.ONGOING
 
 
         self.cells = []
@@ -79,7 +80,7 @@ class Board:
                 cell.mines_around = num_of_mines_around
 
     def open_empty_cells(self, cell):
-        if cell.cell_state != "closed":
+        if cell.cell_state != CellState.CLOSED:
             return None
         cell.open()
 
@@ -99,13 +100,13 @@ class Board:
         for line in self.cells:
             for cell in line:
                 if cell.is_mined:
-                    cell.cell_state = "flagged"
+                    cell.cell_state = CellState.FLAGGED
 
     def count_opened_safe_cells(self):
         count = 0
         for line in self.cells:
             for cell in line:
-                if not cell.is_mined and cell.cell_state == "opened":
+                if not cell.is_mined and cell.cell_state == CellState.OPENED:
                     count += 1
         return count
 
@@ -115,17 +116,17 @@ class Board:
         return safe_cells == opened_cells
 
     def open_cell(self, cell):
-        if self.status != "ongoing" or cell.cell_state != "closed":
+        if self.status != BoardState.ONGOING or cell.cell_state != CellState.CLOSED:
             return
         self.open_empty_cells(cell)
 
         if cell.is_mined:
             cell.is_clicked = True
-            self.status = "lost"
+            self.status = BoardState.LOST
             self.mark_all_mines_on_lost()
 
         elif self.is_game_won():
-            self.status = "won"
+            self.status = BoardState.WON
             self.mark_all_mines_on_won()
                 
 

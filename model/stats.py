@@ -1,5 +1,6 @@
 import json
 import os
+from model.states import BoardState
 
 
 class Stats:
@@ -32,9 +33,9 @@ class Stats:
         self.stats["all_games"] += 1
         self.stats["opened_cells"] += count_opened
 
-        if game_result == "lost":
+        if game_result == BoardState.LOST:
             self.stats["losses"] += 1
-        elif game_result == "won":
+        elif game_result == BoardState.WON:
             self.stats["wins"] += 1
             best = self.stats["best_time"][diff_name]
             if best is None or timer < best:
