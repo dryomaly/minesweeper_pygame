@@ -1,6 +1,7 @@
 import pygame as pg
 import getpass
 from const import *
+from controller.screen_state import ScreenState
 
 
 def format_time(time):
@@ -131,13 +132,13 @@ class ScreenDraw:
         self.buttons.back_menu.draw(self.screen)
 
     def draw(self):
-        if self.game.screen_state == "menu":
+        if self.game.screen_state == ScreenState.MENU:
             self.draw_menu()
 
-        elif self.game.screen_state == "game":
+        elif self.game.screen_state == ScreenState.GAME:
             self.draw_game()
 
-        elif self.game.screen_state == "statistics":
+        elif self.game.screen_state == ScreenState.STATISTICS:
             self.draw_stats()
 
 

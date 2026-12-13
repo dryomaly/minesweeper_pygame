@@ -7,6 +7,7 @@ from model.board import Board
 from model.timer import Timer
 from model.stats import Stats
 from model.adviser_bot import AdviserBot
+from controller.screen_state import ScreenState
 
 
 class Game:
@@ -27,7 +28,7 @@ class Game:
         self.is_running = True
         self.no_safe_move = False
 
-        self.screen_state = "menu" # "menu", "statistics", "game"
+        self.screen_state = ScreenState.MENU
 
         self.cur_diff = BOARD_EASY
 
@@ -52,7 +53,7 @@ class Game:
         self.game_timer.reset()
 
     def update(self, dt):
-        if self.screen_state == "game" and self.current_board.status == "ongoing":
+        if self.screen_state == ScreenState.GAME and self.current_board.status == "ongoing":
             self.game_timer.update(dt)
 
     def run(self):
@@ -68,9 +69,9 @@ class Game:
         if self.buttons.exit.click(pos):
             self.is_running = False
         elif self.buttons.play.click(pos):
-            self.screen_state = "game"
+            self.screen_state = ScreenState.GAME
         elif self.buttons.statistics.click(pos):
-            self.screen_state = "statistics"
+            self.screen_state = ScreenState.STATISTICS
         elif self.buttons.switch_difficulty_EASY.click(pos):
             if self.cur_diff == BOARD_EASY:
                 self.cur_diff = BOARD_MEDIUM
@@ -82,7 +83,7 @@ class Game:
 
     def click_game(self, pos):
         if self.buttons.back_menu.click(pos):
-            self.screen_state = "menu"
+            self.screen_state = ScreenState.MENU
 
         elif self.current_board.status == "ongoing" and self.buttons.hint.click(pos):
             self.no_safe_move = not self.adviser_bot.get_hint()
@@ -124,7 +125,7 @@ class Game:
 
     def click_stats(self, pos):
         if self.buttons.back_menu.click(pos):
-            self.screen_state = "menu"
+            self.screen_state = ScreenState.MENU
 
     def right_click(self, pos):
         cell = self.current_board_view.clicked_cell(pos)
@@ -140,12 +141,12 @@ class Game:
                 self.is_running = False
 
             if event.type == pg.MOUSEBUTTONDOWN and event.button == 1:
-                if self.screen_state == "menu":
+                if self.screen_state == ScreenState.MENU:
                     self.click_menu(event.pos)
-                elif self.screen_state == "game":
+                elif self.screen_state == ScreenState.GAME:
                     self.click_game(event.pos)
-                elif self.screen_state == "statistics":
+                elif self.screen_state == ScreenState.STATISTICS:
                     self.click_stats(event.pos)
             elif event.type == pg.MOUSEBUTTONDOWN and event.button == 3:
-                if self.screen_state == "game" and self.current_board.status == "ongoing":
+                if self.screen_state == ScreenState.GAME and self.current_board.status == "ongoing":
                     self.right_click(event.pos)
