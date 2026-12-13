@@ -33,13 +33,10 @@ class Game:
 
         self.cur_diff = BOARD_EASY
 
-        # ЗВУКИ
         self.sound_cell_click = pg.mixer.Sound("Sounds/cellClick.wav")
         self.sound_cell_click.set_volume(CELL_SOUND_VOLUME)
-        
         self.sound_flag_placement = pg.mixer.Sound("Sounds/flagPlacement.wav")
         self.sound_flag_placement.set_volume(CELL_SOUND_VOLUME)
-
         self.sound_boom = pg.mixer.Sound("Sounds/boom.wav")
         self.sound_boom.set_volume(BOOM_SOUND_VOLUME)
 
