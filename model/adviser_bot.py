@@ -13,7 +13,6 @@ class AdviserBot:
     def find_mines(self):
         for line in self.board.cells:
             for cell in line:
-
                 if cell.cell_state != CellState.OPENED or cell.mines_around == 0:
                     continue
 

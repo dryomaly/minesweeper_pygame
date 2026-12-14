@@ -52,7 +52,7 @@ class Game:
         self.no_safe_move = False
         self.game_timer.reset()
 
-    def update(self, dt):
+    def update_timer(self, dt):
         if (self.screen_state == ScreenState.GAME
                 and self.current_board.status == BoardState.ONGOING):
             self.game_timer.update(dt)
@@ -61,7 +61,7 @@ class Game:
         while self.is_running:
             dt = self.clock.tick(FPS)
             self.handle_events()
-            self.update(dt)
+            self.update_timer(dt)
             self.screen_draw.draw()
             pg.display.flip()
         pg.quit()
@@ -69,10 +69,13 @@ class Game:
     def click_menu(self, pos):
         if self.buttons.exit.click(pos):
             self.is_running = False
+
         elif self.buttons.play.click(pos):
             self.screen_state = ScreenState.GAME
+
         elif self.buttons.statistics.click(pos):
             self.screen_state = ScreenState.STATISTICS
+
         elif self.buttons.switch_difficulty_EASY.click(pos):
             if self.cur_diff == BOARD_EASY:
                 self.cur_diff = BOARD_MEDIUM
@@ -125,6 +128,7 @@ class Game:
                         count_opened_safe_cells,
                         diff_name,
                         self.game_timer.timer)
+
         elif self.buttons.restart_game.click(pos):
             self.new_game()
 
